@@ -1,0 +1,32 @@
+{
+  "brand": "CrawlSpec",
+  "aliases": ["CrawlSpec Workbench"],
+  "domain": "toufiqfarhan0.github.io/jam-AEO",
+  "sells": "Free browser-based workbench to lint AI crawler robots.txt policies, build valid llms.txt files, and inspect static HTML readability",
+  "description": "CrawlSpec is an open-source MIT browser tool for checking AI search and training bots in robots.txt, generating llmstxt.org v2.1 files, and detecting JS-only HTML issues.",
+  "buyers": "developers, indie founders, technical SEOs, and documentation engineers",
+  "market": "US",
+  "devtool": true,
+  "docs": "https://toufiqfarhan0.github.io/jam-AEO/guides/llms-txt-guide.html",
+  "audiences": [
+    {
+      "title": "Indie & SaaS developers",
+      "blurb": "builders shipping documentation or static marketing sites who want AI search citations without blocking Google or ChatGPT Search"
+    },
+    {
+      "title": "Technical SEO & AEO practitioners",
+      "blurb": "specialists auditing robots.txt AI crawler policies, llms.txt formatting, and HTML rendering"
+    }
+  ],
+  "not_confused_with": [],
+  "competitors": {
+    "OpenAEO": {
+      "domain": "github.com/wespreadjam/openaeo",
+      "aliases": ["Jam OpenAEO"]
+    },
+    "Dark Visitors": "darkvisitors.com",
+    "Mintlify": "mintlify.com",
+    "Yoast": "yoast.com",
+    "Screaming Frog": "screamingfrog.co.uk"
+  }
+}

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>llms.txt Specification &amp; Validation Guide — CrawlSpec</title>
+  <meta name="description" content="How to format and validate /llms.txt following the llmstxt.org v2.1 Markdown specification: H1 title, blockquote summary, H2 sections, and Optional links.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://toufiqfarhan0.github.io/jam-AEO/guides/llms-txt-guide.html">
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <link rel="stylesheet" href="../assets/icons/phosphor-regular.css">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "llms.txt Specification and Validation Guide",
+    "description": "Exact Markdown structure required by llmstxt.org v2.1 and common validation errors caught by CrawlSpec.",
+    "url": "https://toufiqfarhan0.github.io/jam-AEO/guides/llms-txt-guide.html",
+    "author": {
+      "@type": "Organization",
+      "name": "CrawlSpec"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="../index.html">
+        <span class="brand-mark" aria-hidden="true">CS</span>
+        <span>CrawlSpec</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">
+        <i class="ph ph-list" aria-hidden="true"></i>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <a class="nav-link" href="../index.html">Workbench</a>
+        <a class="nav-link" href="../ai-crawlers.html">AI Crawlers</a>
+        <a class="nav-link" href="./llms-txt-guide.html" aria-current="page">llms.txt Guide</a>
+        <a class="nav-link" href="../compare.html">Compare</a>
+        <a class="nav-link nav-repo" href="https://github.com/toufiqfarhan0/jam-AEO" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <div class="prose">
+          <h1>How to structure a valid llms.txt file</h1>
+          <p><code>/llms.txt</code> is a curated Markdown index hosted at your domain root so language models and coding agents can read high-signal documentation links without scraping navigation bars, cookie banners, or client-side scripts.</p>
+
+          <h2>Required and recommended sections</h2>
+          <p>The <a href="https://llmstxt.org/" target="_blank" rel="noopener">llmstxt.org</a> specification defines a strict top-down Markdown sequence:</p>
+          <ul>
+            <li><strong>H1 title (required):</strong> Line 1 must be <code># Project or Site Name</code>. It is the only strictly required element in the spec.</li>
+            <li><strong>Blockquote summary (recommended):</strong> Immediately below the H1, add <code>&gt; One or two concise sentences describing what the product does and who it serves.</code></li>
+            <li><strong>Body notes (optional):</strong> Plain Markdown paragraphs or bullet notes without extra headings that explain how to interpret the site.</li>
+            <li><strong>H2 file sections:</strong> Group links under clear <code>## Documentation</code>, <code>## Guides</code>, or <code>## API</code> headings using <code>- [Link Title](https://example.com/page): short note</code>.</li>
+            <li><strong>Optional section:</strong> Put secondary or archival links under an H2 literally named <code>## Optional</code> so agents with tight context limits can skip them safely.</li>
+          </ul>
+
+          <h2>Valid llms.txt example</h2>
+          <pre class="code-preview"># CrawlSpec
+
+&gt; Open-source browser workbench for testing AI crawler robots.txt policies, building llmstxt.org files, and inspecting static HTML readability.
+
+## Documentation
+- [AI Crawler Reference](https://toufiqfarhan0.github.io/jam-AEO/ai-crawlers.html): User-agent matrix for OpenAI, Anthropic, Perplexity, Google, and Meta
+- [llms.txt Spec Guide](https://toufiqfarhan0.github.io/jam-AEO/guides/llms-txt-guide.html): Formatting rules and common validation errors
+
+## Optional
+- [CrawlSpec vs Alternatives](https://toufiqfarhan0.github.io/jam-AEO/compare.html): Comparison with manual DevTools, OpenAEO CLI, and paid platforms</pre>
+
+          <h2>Common errors caught by the CrawlSpec validator</h2>
+          <ul>
+            <li>Starting with an H2 or plain text instead of an H1 title.</li>
+            <li>Using H3–H6 subheadings inside link lists, which breaks strict two-level parsers.</li>
+            <li>Writing plain text bullets without <code>[Title](URL)</code> Markdown link syntax.</li>
+            <li>Omitting a summary blockquote or section headings, leaving agents without document context.</li>
+          </ul>
+
+          <p style="margin-top: 24px;"><a class="btn btn-primary" href="../index.html">Open llms.txt Builder</a></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="brand-link" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">CS</span>
+          <span>CrawlSpec</span>
+        </a>
+        <p class="footer-note">Open-source (MIT) browser workbench for AI crawler policies, llms.txt validation, and static HTML readability.</p>
+      </div>
+      <div class="footer-links">
+        <a href="../index.html">Workbench</a>
+        <a href="../ai-crawlers.html">AI Crawlers</a>
+        <a href="../compare.html">Compare</a>
+        <a href="../llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../assets/js/crawlers-data.js"></script>
+  <script src="../assets/js/workbench.js"></script>
+</body>
+</html>

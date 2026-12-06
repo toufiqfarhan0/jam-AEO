@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CrawlSpec — Open-Source AI Crawler &amp; llms.txt Workbench</title>
+  <meta name="description" content="Free browser workbench to test AI search crawler access in robots.txt, build valid llms.txt files, and inspect static HTML readability for ChatGPT, Claude, and Perplexity.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://toufiqfarhan0.github.io/jam-AEO/">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./assets/icons/phosphor-regular.css">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "CrawlSpec",
+    "description": "Open-source browser workbench to lint robots.txt for AI search bots, build llmstxt.org compliant llms.txt files, and inspect raw HTML for AI crawler readability.",
+    "url": "https://toufiqfarhan0.github.io/jam-AEO/",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Web",
+    "license": "https://opensource.org/licenses/MIT",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    }
+  }
+  </script>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Which bots should I allow in robots.txt for AI search visibility?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Allow AI search indexing and retrieval crawlers such as OAI-SearchBot, ChatGPT-User, Claude-SearchBot, Claude-User, PerplexityBot, Googlebot, Bingbot, and Meta-WebIndexer. Training bots like GPTBot, ClaudeBot, Google-Extended, Applebot-Extended, and Meta-ExternalAgent can be controlled separately."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does blocking GPTBot or ClaudeBot remove my site from AI search answers?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. OpenAI documents that blocking GPTBot opts content out of model training without removing your site from ChatGPT Search (OAI-SearchBot), and Anthropic separates ClaudeBot (training) from Claude-SearchBot and Claude-User (search and live retrieval)."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What does CrawlSpec validate in HTML?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "CrawlSpec parses raw HTML with DOMParser to verify title length, meta description, noindex or nosnippet directives, canonical tags, JSON-LD syntax and @type declarations, H1 count, and static readable word count vs. empty SPA root containers."
+        }
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to workbench</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">CS</span>
+        <span>CrawlSpec</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">
+        <i class="ph ph-list" aria-hidden="true"></i>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <a class="nav-link" href="./index.html" aria-current="page">Workbench</a>
+        <a class="nav-link" href="./ai-crawlers.html">AI Crawlers</a>
+        <a class="nav-link" href="./guides/llms-txt-guide.html">llms.txt Guide</a>
+        <a class="nav-link" href="./compare.html">Compare</a>
+        <a class="nav-link nav-repo" href="https://github.com/toufiqfarhan0/jam-AEO" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero-workspace" aria-labelledby="hero-title">
+      <div class="container split-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Check what AI crawlers read before citing you</h1>
+          <p class="hero-subtext">Test robots.txt against 14 AI search and training bots, build valid llms.txt files, and inspect HTML readability.</p>
+          <div class="hero-actions">
+            <button type="button" class="btn btn-primary" id="heroRunSample">Test a broken robots.txt</button>
+            <a class="btn btn-secondary" href="./ai-crawlers.html">Read bot reference</a>
+          </div>
+          <ul class="hero-checklist">
+            <li><i class="ph ph-check-circle" aria-hidden="true"></i><span>Runs 100% in your browser with zero signup or API keys</span></li>
+            <li><i class="ph ph-check-circle" aria-hidden="true"></i><span>Separates AI search citations from foundation model training bots</span></li>
+            <li><i class="ph ph-check-circle" aria-hidden="true"></i><span>Validates against current OpenAI, Anthropic, Perplexity, Google, and llmstxt.org specs</span></li>
+          </ul>
+        </div>
+
+        <div class="workbench" id="workbench">
+          <div class="wb-tabs" role="tablist" aria-label="CrawlSpec tools">
+            <button type="button" class="wb-tab" role="tab" id="tab-robots" aria-controls="panel-robots" aria-selected="true" tabindex="0">
+              <i class="ph ph-shield-check" aria-hidden="true"></i>
+              <span>robots.txt Linter</span>
+            </button>
+            <button type="button" class="wb-tab" role="tab" id="tab-llms" aria-controls="panel-llms" aria-selected="false" tabindex="-1">
+              <i class="ph ph-file-text" aria-hidden="true"></i>
+              <span>llms.txt Builder</span>
+            </button>
+            <button type="button" class="wb-tab" role="tab" id="tab-html" aria-controls="panel-html" aria-selected="false" tabindex="-1">
+              <i class="ph ph-code" aria-hidden="true"></i>
+              <span>HTML Inspector</span>
+            </button>
+          </div>
+
+          <!-- Panel 1: robots.txt -->
+          <section class="wb-panel" role="tabpanel" id="panel-robots" aria-labelledby="tab-robots">
+            <div class="wb-toolbar">
+              <div class="preset-group" role="group" aria-label="robots.txt presets">
+                <button type="button" class="btn btn-secondary btn-sm" data-robots-preset="searchOnly">Allow Search + Block Training</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-robots-preset="allowAll">Allow All AI Bots</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-robots-preset="accidentalBlock">Load Broken Sample</button>
+              </div>
+              <div class="wb-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="robotsCopyBtn">Copy</button>
+                <button type="button" class="btn btn-primary btn-sm" id="robotsDownloadBtn">Download robots.txt</button>
+              </div>
+            </div>
+
+            <div class="wb-columns">
+              <div class="field-group">
+                <label class="field-label" for="robotsInput">
+                  <span>robots.txt directives</span>
+                  <span class="field-hint">Live parsed</span>
+                </label>
+                <textarea class="textarea textarea-mono" id="robotsInput" spellcheck="false"></textarea>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label">
+                  <span>Evaluated crawler access for /</span>
+                </div>
+                <div class="status-summary" id="robotsSummary"></div>
+                <div class="alert-box" id="robotsAlert" role="status"></div>
+                <div class="bot-list" id="robotsBotList"></div>
+              </div>
+            </div>
+          </section>
+
+          <!-- Panel 2: llms.txt -->
+          <section class="wb-panel" role="tabpanel" id="panel-llms" aria-labelledby="tab-llms" hidden>
+            <div class="wb-toolbar">
+              <span class="field-hint">Follows the llmstxt.org v2.1 Markdown layout</span>
+              <div class="wb-actions">
+                <button type="button" class="btn btn-secondary btn-sm" id="llmsCopyBtn">Copy</button>
+                <button type="button" class="btn btn-primary btn-sm" id="llmsDownloadBtn">Download llms.txt</button>
+              </div>
+            </div>
+
+            <div class="wb-columns">
+              <div class="llms-form-grid">
+                <div class="field-group">
+                  <label class="field-label" for="llmsTitle">Site or project name (H1)</label>
+                  <input class="input" type="text" id="llmsTitle">
+                </div>
+                <div class="field-group">
+                  <label class="field-label" for="llmsSummary">Summary blockquote (&gt;)</label>
+                  <textarea class="textarea" id="llmsSummary" rows="3"></textarea>
+                </div>
+                <div class="field-group">
+                  <div class="field-label">
+                    <span>Linked Markdown resources</span>
+                    <button type="button" class="btn btn-secondary btn-sm" id="llmsAddRowBtn">Add link</button>
+                  </div>
+                  <div class="llms-rows-wrap" id="llmsRows"></div>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label class="field-label" for="llmsRawInput">
+                  <span>Generated llms.txt (editable)</span>
+                </label>
+                <div class="status-summary" id="llmsStats"></div>
+                <textarea class="textarea textarea-mono" id="llmsRawInput" spellcheck="false"></textarea>
+                <ul class="lint-list" id="llmsLintList"></ul>
+              </div>
+            </div>
+          </section>
+
+          <!-- Panel 3: HTML AI-Readability Inspector -->
+          <section class="wb-panel" role="tabpanel" id="panel-html" aria-labelledby="tab-html" hidden>
+            <div class="wb-toolbar">
+              <div class="preset-group" role="group" aria-label="HTML sample inputs">
+                <button type="button" class="btn btn-secondary btn-sm" data-html-sample="cleanStatic">Load Clean Static HTML</button>
+                <button type="button" class="btn btn-secondary btn-sm" data-html-sample="brokenSpa">Load Broken SPA Shell</button>
+              </div>
+            </div>
+
+            <div class="wb-columns">
+              <div class="field-group">
+                <label class="field-label" for="htmlInput">
+                  <span>Raw page HTML source</span>
+                  <span class="field-hint">View Page Source</span>
+                </label>
+                <textarea class="textarea textarea-mono" id="htmlInput" spellcheck="false"></textarea>
+              </div>
+
+              <div class="field-group">
+                <div class="field-label">
+                  <span>AI readability checks</span>
+                </div>
+                <div class="status-summary" id="htmlStats"></div>
+                <ul class="lint-list" id="htmlResults"></ul>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Why AI search skips valid websites</h2>
+          <p>Most sites lose AI citations over three technical gaps before content quality even enters the picture.</p>
+        </div>
+        <div class="spec-list">
+          <article class="spec-row">
+            <h3>Over-broad wildcard disallows</h3>
+            <p>A blanket <code>User-agent: * / Disallow: /</code> block or an uncalibrated WAF bot rule blocks search indexers like <code>OAI-SearchBot</code>, <code>Claude-SearchBot</code>, and <code>PerplexityBot</code> even when you only wanted to opt out of model training.</p>
+          </article>
+          <article class="spec-row">
+            <h3>Empty JavaScript shells</h3>
+            <p>Single-page apps that ship an empty <code>&lt;div id="root"&gt;&lt;/div&gt;</code> require full browser execution. Static HTML or pre-rendered pages expose headings, pricing, and JSON-LD immediately to retrieval fetchers.</p>
+          </article>
+          <article class="spec-row">
+            <h3>Missing Markdown entry points</h3>
+            <p>Without a clean <code>/llms.txt</code> index and explicit canonical links, automated agents waste context budget guessing which documentation URLs contain authoritative specs and pricing.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Core AI crawler separation at a glance</h2>
+          <p>Verify which user-agent handles search citations versus model training before editing your root policy.</p>
+        </div>
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Provider</th>
+                <th>Search &amp; Citations</th>
+                <th>Live User Fetch</th>
+                <th>Model Training</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="Provider">OpenAI</td>
+                <td data-label="Search &amp; Citations"><code>OAI-SearchBot</code></td>
+                <td data-label="Live User Fetch"><code>ChatGPT-User</code></td>
+                <td data-label="Model Training"><code>GPTBot</code></td>
+              </tr>
+              <tr>
+                <td data-label="Provider">Anthropic</td>
+                <td data-label="Search &amp; Citations"><code>Claude-SearchBot</code></td>
+                <td data-label="Live User Fetch"><code>Claude-User</code></td>
+                <td data-label="Model Training"><code>ClaudeBot</code></td>
+              </tr>
+              <tr>
+                <td data-label="Provider">Perplexity</td>
+                <td data-label="Search &amp; Citations"><code>PerplexityBot</code></td>
+                <td data-label="Live User Fetch"><code>Perplexity-User</code></td>
+                <td data-label="Model Training">Not used for pre-training</td>
+              </tr>
+              <tr>
+                <td data-label="Provider">Google</td>
+                <td data-label="Search &amp; Citations"><code>Googlebot</code></td>
+                <td data-label="Live User Fetch"><code>Googlebot</code></td>
+                <td data-label="Model Training"><code>Google-Extended</code> (control token)</td>
+              </tr>
+              <tr>
+                <td data-label="Provider">Meta</td>
+                <td data-label="Search &amp; Citations"><code>Meta-WebIndexer</code></td>
+                <td data-label="Live User Fetch"><code>Meta-ExternalFetcher</code></td>
+                <td data-label="Model Training"><code>Meta-ExternalAgent</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Frequently asked questions</h2>
+        </div>
+        <div class="faq-list">
+          <details class="faq-item">
+            <summary>
+              <span>Which bots should I allow in robots.txt for AI search visibility?</span>
+              <i class="ph ph-caret-down" aria-hidden="true"></i>
+            </summary>
+            <div class="faq-body">
+              <p>Allow search indexing and retrieval crawlers: <code>OAI-SearchBot</code>, <code>ChatGPT-User</code>, <code>Claude-SearchBot</code>, <code>Claude-User</code>, <code>PerplexityBot</code>, <code>Googlebot</code>, <code>Bingbot</code>, and <code>Meta-WebIndexer</code>. You can independently disallow training bots such as <code>GPTBot</code>, <code>ClaudeBot</code>, <code>Google-Extended</code>, and <code>Applebot-Extended</code>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>Does blocking GPTBot or ClaudeBot remove my site from AI answers?</span>
+              <i class="ph ph-caret-down" aria-hidden="true"></i>
+            </summary>
+            <div class="faq-body">
+              <p>No. OpenAI and Anthropic separate model training crawlers from search indexers. Blocking <code>GPTBot</code> opts out of foundation model training without removing ChatGPT Search citations powered by <code>OAI-SearchBot</code>.</p>
+            </div>
+          </details>
+          <details class="faq-item">
+            <summary>
+              <span>What does CrawlSpec validate in HTML?</span>
+              <i class="ph ph-caret-down" aria-hidden="true"></i>
+            </summary>
+            <div class="faq-body">
+              <p>It parses raw HTML with DOMParser to verify title length, meta description, <code>noindex</code> or <code>nosnippet</code> directives, canonical tags, JSON-LD syntax and <code>@type</code> declarations, H1 count, and static readable word count vs. empty SPA root containers.</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="brand-link" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">CS</span>
+          <span>CrawlSpec</span>
+        </a>
+        <p class="footer-note">Open-source (MIT) browser workbench for AI crawler policies, llms.txt validation, and static HTML readability.</p>
+      </div>
+      <div class="footer-links">
+        <a href="./ai-crawlers.html">AI Crawlers</a>
+        <a href="./guides/llms-txt-guide.html">llms.txt Guide</a>
+        <a href="./compare.html">Compare</a>
+        <a href="./llms.txt">llms.txt</a>
+        <a href="./robots.txt">robots.txt</a>
+        <a href="./sitemap.xml">sitemap.xml</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/crawlers-data.js"></script>
+  <script src="./assets/js/workbench.js"></script>
+</body>
+</html>

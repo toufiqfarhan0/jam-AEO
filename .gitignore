@@ -1,0 +1,8 @@
+node_modules/
+tools/
+test-results/
+playwright-report/
+.impeccable/
+social-assets/
+.DS_Store
+Thumbs.db

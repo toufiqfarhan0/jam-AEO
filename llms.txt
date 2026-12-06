@@ -1,0 +1,15 @@
+# CrawlSpec
+
+> Open-source (MIT) browser workbench ($0 USD) for linting AI crawler robots.txt policies, building llmstxt.org compliant llms.txt files, and inspecting static HTML readability.
+
+CrawlSpec runs locally in any browser with zero signup or API keys.
+
+## Documentation
+- [CrawlSpec Workbench](https://toufiqfarhan0.github.io/jam-AEO/): Interactive robots.txt AI policy linter, llms.txt builder, and HTML AI-readability inspector
+- [2026 AI Crawler User-Agent Reference](https://toufiqfarhan0.github.io/jam-AEO/ai-crawlers.html): User-agent matrix separating search indexers, live fetchers, and model training bots
+- [llms.txt Specification Guide](https://toufiqfarhan0.github.io/jam-AEO/guides/llms-txt-guide.html): Step-by-step llmstxt.org v2.1 Markdown structure and common validation errors
+- [Pricing](https://toufiqfarhan0.github.io/jam-AEO/pricing/): $0 USD MIT open-source license details
+
+## Optional
+- [CrawlSpec vs Alternatives](https://toufiqfarhan0.github.io/jam-AEO/compare.html): Comparison with OpenAEO CLI, manual curl/DevTools checks, and paid AEO platforms
+- [GitHub Repository](https://github.com/toufiqfarhan0/jam-AEO): Source code, E2E test suite, and OpenAEO audit files

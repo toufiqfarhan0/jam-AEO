@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026 AI Crawler User-Agent Reference — CrawlSpec</title>
+  <meta name="description" content="Reference of AI search, live retrieval, and model training crawler tokens for robots.txt across OpenAI, Anthropic, Perplexity, Google, Apple, Meta, and Microsoft.">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://toufiqfarhan0.github.io/jam-AEO/ai-crawlers.html">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+  <link rel="stylesheet" href="./assets/icons/phosphor-regular.css">
+  <link rel="stylesheet" href="./assets/css/styles.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "TechArticle",
+    "headline": "2026 AI Crawler User-Agent Reference for robots.txt",
+    "description": "How OpenAI, Anthropic, Perplexity, Google, Apple, and Meta separate AI search indexing, user-triggered retrieval, and model training tokens.",
+    "url": "https://toufiqfarhan0.github.io/jam-AEO/ai-crawlers.html",
+    "author": {
+      "@type": "Organization",
+      "name": "CrawlSpec"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand-link" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">CS</span>
+        <span>CrawlSpec</span>
+      </a>
+      <button type="button" class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav" aria-label="Toggle navigation">
+        <i class="ph ph-list" aria-hidden="true"></i>
+      </button>
+      <nav class="site-nav" id="siteNav" aria-label="Primary">
+        <a class="nav-link" href="./index.html">Workbench</a>
+        <a class="nav-link" href="./ai-crawlers.html" aria-current="page">AI Crawlers</a>
+        <a class="nav-link" href="./guides/llms-txt-guide.html">llms.txt Guide</a>
+        <a class="nav-link" href="./compare.html">Compare</a>
+        <a class="nav-link nav-repo" href="https://github.com/toufiqfarhan0/jam-AEO" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="section">
+      <div class="container">
+        <div class="prose">
+          <h1>2026 AI crawler user-agent reference</h1>
+          <p>AI platforms use distinct crawler tokens for search citations, live user-initiated lookups, and foundation model training. Blocking a search indexer cuts off citations; blocking a training crawler opts content out of dataset training without hiding search links.</p>
+        </div>
+
+        <div class="table-wrap" style="margin-top: 28px;">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>robots.txt token</th>
+                <th>Provider</th>
+                <th>Role</th>
+                <th>robots.txt behavior &amp; caveats</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td data-label="robots.txt token"><code>OAI-SearchBot</code></td>
+                <td data-label="Provider">OpenAI</td>
+                <td data-label="Role">Search index</td>
+                <td data-label="Behavior">Respected (~24h). Controls surfacing and citations in ChatGPT Search.</td>
+              </tr>
+              <tr>
+                <td data-label="robots.txt token"><code>ChatGPT-User</code></td>
+                <td data-label="Provider">OpenAI</td>
+                <td data-label="Role">Live user fetch</td>
+                <td data-label="Behavior">Triggered by user prompts; standard robots.txt rules may not apply.</td>
+              </tr>
+              <tr>
+                <td data-label="robots.txt token"><code>GPTBot</code></td>
+                <td data-label="Provider">OpenAI</td>
+                <td data-label="Role">Model training</td>
+                <td data-label="Behavior">Respected. Blocking opts out of OpenAI training without dropping ChatGPT Search.</td>
+              </tr>
+              <tr>
+                <td data-label="robots.txt token"><code>Claude-SearchBot</code></td>
+                <td data-label="Provider">Anthropic</td>
+                <td data-label="Role">Search index</td>
+                <td data-label="Behavior">Respected. Indexes pages for Claude web search citations.</td>
+              </tr>
+              <tr>
+                <td data-label="robots.txt token"><code>Claude-User</code></td>
+                <td data-label="Provider">Anthropic</td>
+                <td data-label="Role">Live user fetch</td>
+                <td data-label="Behavior">Respected. Fetches specific pages during user-initiated Claude web lookups.</td>
+              </tr>
+              <tr>
+                <td data-label="robots.txt token"><code>ClaudeBot</code></td>
+                <td data-label="Provider">Anthropic</td>
+                <td data-label="Role">Model training</td>
+                <td data-label="Behavior">Respected. Crawls content for Anthropic model training datasets.</td>
+              </tr>
+              <tr>
+                <td data-label="robots.txt token"><code>PerplexityBot</code></td>
+                <td data-label="Provider">Perplexity</td>
+                <td data-label="Role">Search index</td>
+                <td data-label="Behavior">Respected. Indexes page text for Perplexity answers (not used for pre-training).</td>
+              </tr>
+              <tr>
+                <td data-label="robots.txt token"><code>Perplexity-User</code></td>
+                <td data-label="Provider">Perplexity</td>
+                <td data-label="Role">Live user fetch</td>
+                <td data-label="Behavior">User-triggered; generally ignores robots.txt (requires WAF IP enforcement to block).</td>
+              </tr>
+              <tr>
+                <td data-label="robots.txt token"><code>Googlebot</code></td>
+                <td data-label="Provider">Google</td>
+                <td data-label="Role">Web &amp; AI Overviews</td>
+                <td data-label="Behavior">Respected. Controls Google Search indexing and AI Overviews eligibility.</td>
+              </tr>
+              <tr>
+                <td data-label="robots.txt token"><code>Google-Extended</code></td>
+                <td data-label="Provider">Google</td>
+                <td data-label="Role">Control token</td>
+                <td data-label="Behavior">Not an HTTP UA. Controls Gemini training and non-Search grounding in Vertex AI / Gemini Apps.</td>
+              </tr>
+              <tr>
+                <td data-label="robots.txt token"><code>Applebot-Extended</code></td>
+                <td data-label="Provider">Apple</td>
+                <td data-label="Role">Control token</td>
+                <td data-label="Behavior">Not an HTTP UA. Opts out of Apple generative AI training without removing Siri or Spotlight.</td>
+              </tr>
+              <tr>
+                <td data-label="robots.txt token"><code>Meta-WebIndexer</code></td>
+                <td data-label="Provider">Meta</td>
+                <td data-label="Role">Search index</td>
+                <td data-label="Behavior">Respected. Indexes public web pages for Meta AI search results and citations.</td>
+              </tr>
+              <tr>
+                <td data-label="robots.txt token"><code>Meta-ExternalAgent</code></td>
+                <td data-label="Provider">Meta</td>
+                <td data-label="Role">Model training</td>
+                <td data-label="Behavior">Respected (24h cache). Crawls content for Meta AI training and direct indexing.</td>
+              </tr>
+              <tr>
+                <td data-label="robots.txt token"><code>Meta-ExternalFetcher</code></td>
+                <td data-label="Provider">Meta</td>
+                <td data-label="Role">Live user fetch</td>
+                <td data-label="Behavior">Triggered by live user actions; may bypass robots.txt directives.</td>
+              </tr>
+              <tr>
+                <td data-label="robots.txt token"><code>Bingbot</code></td>
+                <td data-label="Provider">Microsoft</td>
+                <td data-label="Role">Web &amp; Copilot</td>
+                <td data-label="Behavior">Respected. Powers Bing search indexing and Microsoft Copilot web grounding.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="prose">
+          <h2>Recommended policy: allow search citations, block training</h2>
+          <p>Paste this policy into the <a href="./index.html">CrawlSpec Workbench</a> to verify every bot rule, or copy it directly into your root <code>/robots.txt</code>.</p>
+          <pre class="code-preview">User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Meta-WebIndexer
+Allow: /
+
+User-agent: GPTBot
+Disallow: /
+
+User-agent: ClaudeBot
+Disallow: /
+
+User-agent: Google-Extended
+Disallow: /
+
+User-agent: Applebot-Extended
+Disallow: /
+
+User-agent: Meta-ExternalAgent
+Disallow: /
+
+User-agent: *
+Allow: /</pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <a class="brand-link" href="./index.html">
+          <span class="brand-mark" aria-hidden="true">CS</span>
+          <span>CrawlSpec</span>
+        </a>
+        <p class="footer-note">Open-source (MIT) browser workbench for AI crawler policies, llms.txt validation, and static HTML readability.</p>
+      </div>
+      <div class="footer-links">
+        <a href="./index.html">Workbench</a>
+        <a href="./guides/llms-txt-guide.html">llms.txt Guide</a>
+        <a href="./compare.html">Compare</a>
+        <a href="./llms.txt">llms.txt</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/crawlers-data.js"></script>
+  <script src="./assets/js/workbench.js"></script>
+</body>
+</html>

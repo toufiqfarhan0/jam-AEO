@@ -1,0 +1,26 @@
+{
+  "name": "jam-challenge",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "node tests/e2e.mjs"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/toufiqfarhan0/jam-AEO.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT",
+  "bugs": {
+    "url": "https://github.com/toufiqfarhan0/jam-AEO/issues"
+  },
+  "homepage": "https://github.com/toufiqfarhan0/jam-AEO#readme",
+  "devDependencies": {
+    "@fontsource/jetbrains-mono": "^5.3.1",
+    "@fontsource/schibsted-grotesk": "^5.3.1",
+    "@phosphor-icons/web": "^2.1.2",
+    "playwright-core": "^1.65.2"
+  }
+}
